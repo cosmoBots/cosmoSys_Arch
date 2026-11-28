@@ -2,6 +2,8 @@
      data-read-only="<%= local_assigns[:readonly] ? 'true' : 'false' %>"
      data-url="<%= arch_cad_piece_views_path(@issue) %>" data-can-save="<%= !local_assigns[:readonly] && @issue.editable?(User.current) && CadPreviewView.editable?(@attachment, User.current) %>"
      data-default-label="<%= l(:label_default) %>" data-saved-label="<%= l(:text_cad_preview_view_saved) %>"
+     data-cad-load-label="<%= l(:text_cosmosys_arch_audit_cad_load) %>"
+     data-controls-not-ready-label="<%= l(:text_cosmosys_arch_audit_controls_not_ready) %>"
      data-restored-label="<%= l(:label_cosmosys_arch_restore_camera) %>">
   <% if local_assigns[:readonly] %>
     <p role="status" hidden></p>

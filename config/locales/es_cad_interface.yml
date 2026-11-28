@@ -1,0 +1,11 @@
+es:
+  text_cosmosys_arch_audit_cad_load: "No se pudo cargar el modelo CAD."
+  text_cosmosys_arch_audit_controls_not_ready: "Los controles CAD aún no están listos."
+  text_cosmosys_arch_audit_control_initialization: "No se pudieron iniciar los controles CAD."
+  text_cosmosys_arch_audit_control_range: "Rango de control CAD no válido."
+  text_cosmosys_arch_audit_slider: "Falta el deslizador del control CAD."
+  text_cosmosys_arch_audit_batch: "Lote de valores CAD no válido."
+  text_cosmosys_arch_audit_control_value: "Valor no válido para %{key}."
+  text_cosmosys_arch_audit_filter_length: "Escribe un filtro de entre 1 y 256 caracteres."
+  text_cosmosys_arch_audit_filter_field: "Selecciona un campo de filtro válido."
+  text_cosmosys_arch_audit_filter_regex: "La expresión regular no es válida."

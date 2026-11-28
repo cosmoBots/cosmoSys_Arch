@@ -87,7 +87,7 @@ module CosmosysArch
       saved = @piece_views.save!(params[:name], user: User.current, attributes: attributes)
       render json: {view: piece_view_json(saved)}
     rescue RedmineCadPreview::Views::Conflict, ActiveRecord::StaleObjectError, ActiveRecord::RecordNotUnique
-      render json: {error: 'The view changed; reload before saving'}, status: 409
+      render json: {error: I18n.t(:error_cosmosys_arch_view_changed)}, status: 409
     rescue ArgumentError, KeyError, ActiveRecord::RecordInvalid => error
       render json: {error: error.message}, status: 422
     end
@@ -135,16 +135,16 @@ module CosmosysArch
 
     def require_import_permission
       raise Unauthorized unless @project.csys_project_profile == 'architecture' && @issue.editable?(User.current) && User.current.allowed_to?(:add_issues, @project)
-      raise CadModel::Invalid, 'Apply the CAD architecture migration first' unless @issue.has_attribute?(:arch_model_csid)
+      raise CadModel::Invalid, I18n.t(:error_cosmosys_arch_migration) unless @issue.has_attribute?(:arch_model_csid)
     end
 
     def build_plan
       raw = params[:choices_json].to_s
-      raise CadModel::Invalid, 'Too many decisions' if raw.bytesize > 2.megabytes
+      raise CadModel::Invalid, I18n.t(:error_cosmosys_arch_decisions_count) if raw.bytesize > 2.megabytes
       choices = raw.empty? ? {} : JSON.parse(raw)
-      raise CadModel::Invalid, 'Decisions must be a mapping' unless choices.is_a?(Hash)
+      raise CadModel::Invalid, I18n.t(:error_cosmosys_arch_decisions_mapping) unless choices.is_a?(Hash)
       yaml = @issue.attachments.find_by(id: params[:yaml_id]) if params[:yaml_id].present?
-      raise CadModel::Invalid, 'Selected YAML attachment is unavailable' if params[:yaml_id].present? && !yaml
+      raise CadModel::Invalid, I18n.t(:error_cosmosys_arch_yaml_unavailable) if params[:yaml_id].present? && !yaml
       @plan = CadImport.new(source: @issue, glb: @issue.attachments.find_by(id: params[:glb_id]),
         yaml: yaml, choices: choices)
     rescue JSON::ParserError => error

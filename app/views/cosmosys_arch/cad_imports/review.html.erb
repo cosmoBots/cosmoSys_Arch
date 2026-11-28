@@ -6,11 +6,13 @@
 <%= form_tag arch_cad_create_path(@issue), id: 'arch-cad-plan' do %>
   <%= hidden_field_tag :glb_id, @plan.glb.id %><%= hidden_field_tag :yaml_id, @plan.yaml&.id %>
   <%= hidden_field_tag :plan_digest, @plan.digest %><%= hidden_field_tag :choices_json, JSON.generate(@plan.choices.transform_values { |v| v.merge('visible' => v['visible'] ? '1' : '0') }) %>
-  <div class="arch-preflight-layout" id="arch-cad-preflight" data-blocked="<%= @review_error.present? %>">
+  <div class="arch-preflight-layout" id="arch-cad-preflight" data-blocked="<%= @review_error.present? %>"
+       data-cad-load-label="<%= l(:text_cosmosys_arch_audit_cad_load) %>">
     <section class="arch-preflight-tree" aria-label="<%= l(:label_cosmosys_arch_nodes) %>">
       <fieldset data-arch-filter data-matches-label="<%= l(:text_cosmosys_arch_filter_matches, matches: '%{matches}', affected: '%{affected}') %>"
                 data-worker-url="<%= asset_path('plugin_assets/cosmosys_arch/cad_filter_worker.js') %>"
                 data-applied-label="<%= l(:text_cosmosys_arch_filter_applied) %>" data-error-label="<%= l(:text_cosmosys_arch_filter_error) %>"
+                data-filter-errors="<%= %i[length field regex].to_h { |key| [key, l("text_cosmosys_arch_audit_filter_#{key}")] }.to_json %>"
                 data-timeout-label="<%= l(:text_cosmosys_arch_filter_timeout) %>">
         <legend><%= l(:label_cosmosys_arch_bulk_filter) %></legend>
         <p><label><%= l(:label_cosmosys_arch_filter_query) %> <input data-filter-query maxlength="256"></label></p>

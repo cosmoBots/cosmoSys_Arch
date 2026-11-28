@@ -1,0 +1,11 @@
+en:
+  text_cosmosys_arch_audit_cad_load: "Could not load the CAD model."
+  text_cosmosys_arch_audit_controls_not_ready: "CAD controls are not ready"
+  text_cosmosys_arch_audit_control_initialization: "Could not initialize the CAD controls."
+  text_cosmosys_arch_audit_control_range: "Invalid CAD control range"
+  text_cosmosys_arch_audit_slider: "Missing CAD control slider"
+  text_cosmosys_arch_audit_batch: "Invalid control batch"
+  text_cosmosys_arch_audit_control_value: "Invalid value for %{key}"
+  text_cosmosys_arch_audit_filter_length: "Enter a filter of 1 to 256 characters."
+  text_cosmosys_arch_audit_filter_field: "Select a valid filter field."
+  text_cosmosys_arch_audit_filter_regex: "The regular expression is invalid."

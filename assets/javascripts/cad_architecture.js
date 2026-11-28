@@ -19,12 +19,12 @@ function numericStep(min, max, step) {
   return Number(a.toPrecision(14));
 }
 
-function permanentRanges(inputs, getValue, setValue) {
+function permanentRanges(inputs, getValue, setValue, messages) {
   const definitions = inputs.map(input => {
     const min = Number(input.min), max = Number(input.max), step = Number(input.step);
-    if (![min,max,step].every(Number.isFinite) || step <= 0 || max < min) throw new Error('Invalid CAD control range');
+    if (![min,max,step].every(Number.isFinite) || step <= 0 || max < min) throw new Error(messages.control_range);
     const slider = input.parentElement.querySelector('[data-arch-slider]');
-    if (!slider) throw new Error('Missing CAD control slider');
+    if (!slider) throw new Error(messages.slider);
     input.dataset.archStep = String(step);
     input.step = String(numericStep(min, max, step));
     slider.min = '0'; slider.max = String(rangeSteps(min,max,step)); slider.step = '1';
@@ -52,6 +52,7 @@ const initialize = viewer => {
   const panel = root.querySelector('#arch-cad-controls');
   if (!panel || panel.dataset.ready === 'true') return;
   const status = panel.querySelector('[role="status"]');
+  const messages = JSON.parse(panel.dataset.messages);
   try {
     const configuration = JSON.parse(root.querySelector('#arch-cad-configuration').textContent);
     const controls = new ModelControls(viewer, configuration);
@@ -80,7 +81,7 @@ const initialize = viewer => {
     });
     syncRange = permanentRanges(inputs, input => values[input.dataset.archControl], (input,value) => {
       values[input.dataset.archControl] = value; apply();
-    });
+    }, messages);
     const reset = panel.querySelector('[data-arch-reset]');
     reset.disabled = false;
     reset.addEventListener('click', () => {
@@ -107,11 +108,11 @@ const initialize = viewer => {
     panel.addEventListener('architecture:set-values', event => {
       try {
         const batch = event.detail?.values;
-        if (!batch || typeof batch !== 'object' || Array.isArray(batch)) throw new Error('Invalid control batch');
+        if (!batch || typeof batch !== 'object' || Array.isArray(batch)) throw new Error(messages.batch);
         const entries = Object.entries(batch).map(([key, value]) => {
           const input = inputs.find(candidate => candidate.dataset.archControl === key);
           if (!input || typeof value !== 'number' || !Number.isFinite(value) || value < Number(input.min) || value > Number(input.max)) {
-            throw new Error(`Invalid value for ${key}`);
+            throw new Error(messages.control_value.replace('%{key}', () => key));
           }
           return [input, value];
         });
@@ -131,7 +132,7 @@ const initialize = viewer => {
       }
     });
   } catch (error) {
-    status.textContent = error.message;
+    status.textContent = messages.control_initialization;
     panel.dataset.error = 'true';
   }
 };

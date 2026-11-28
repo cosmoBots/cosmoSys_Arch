@@ -34,7 +34,7 @@ export function initializePieceCamera(ModelControls, captureImage, panel = docum
         if (controls || target?.dataset.error === 'true') break;
         await new Promise(resolve => setTimeout(resolve, 50));
       }
-      if (!controls) throw new Error('CAD controls are not ready');
+      if (!controls) throw new Error(panel.dataset.controlsNotReadyLabel);
       if (automatic) controls.fitVisible();
       const request = async (method = 'GET', body) => {
         const response = await fetch(panel.dataset.url, {method, signal, headers: {'Content-Type':'application/json',
@@ -126,7 +126,7 @@ export function initializePieceCamera(ModelControls, captureImage, panel = docum
   };
   element.addEventListener('cad-preview:ready', event => start(event.detail.viewer));
   element.addEventListener('cad-preview:error', () => {
-    status.textContent = element.querySelector('.cad-preview-status')?.textContent || 'CAD loading failed';
+    status.textContent = element.querySelector('.cad-preview-status')?.textContent || panel.dataset.cadLoadLabel;
     panel.dataset.error = 'true';
     if (automatic) completed();
   });

@@ -105,7 +105,7 @@ export function initializeCadPreflight(ModelControls) {
   };
   document.addEventListener('cad-preview:ready', event => initialize(event.detail.viewer));
   document.addEventListener('cad-preview:error', () => {
-    status.textContent = document.querySelector('.cad-preview-status')?.textContent || 'CAD loading failed';
+    status.textContent = document.querySelector('.cad-preview-status')?.textContent || panel.dataset.cadLoadLabel;
     panel.dataset.error = 'true';
   });
   const element = document.querySelector('[data-cad-preview]');
@@ -155,7 +155,7 @@ function initializeBulkFilter(panel, nodes, rows, policies) {
       worker.onmessage = ({data}) => {
         if (worker !== currentWorker) return;
         worker.terminate(); worker = null; clearTimeout(timer);
-        if (data.error) { status.textContent = data.error; return; }
+        if (data.error) { status.textContent = JSON.parse(filter.dataset.filterErrors)[data.error] || filter.dataset.errorLabel; return; }
         matches = data.indices;
         const affected = affectedCadNodes(nodes, matches);
         rows.forEach(row => row.dataset.filterMatch = String(matches.includes(Number(row.dataset.archNode))));

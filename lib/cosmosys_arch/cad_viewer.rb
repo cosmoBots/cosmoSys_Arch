@@ -16,7 +16,7 @@ module CosmosysArch
       @cad_report_view_name = selected ? "arch-node-#{selected}" : 'arch-model'
       nodes = @spec.fetch('model').fetch('nodes')
       if @issue.cosmosys_arch_node? && (selected.nil? || nodes.none? { |node| node['index'].to_s == selected })
-        raise CadModel::Invalid, 'The architecture item has no valid CAD node reference'
+        raise CadModel::Invalid, I18n.t(:error_cosmosys_arch_node_reference)
       end
       @cad_navigation = CadNavigation.build(nodes: nodes,
         items: @node_items.select(&:cosmosys_arch_node?), selected: selected, source: @source)
@@ -69,7 +69,7 @@ module CosmosysArch
       @attachment = @source.attachments.find_by(filename: @spec['glb'])
       @yaml = @source.attachments.find_by(filename: @spec['yaml']) if @spec['yaml'].present?
       yaml_valid = @spec['yaml'].present? ? (@yaml&.visible?(User.current) && @yaml.digest == @spec['yaml_digest']) : @spec['controls_source'] == 'embedded'
-      raise CadModel::Invalid, 'Source files missing or replaced; create a new import' unless
+      raise CadModel::Invalid, I18n.t(:error_cosmosys_arch_missing_sources) unless
         @attachment&.visible?(User.current) && yaml_valid && @attachment.digest == @spec['glb_digest']
     end
   end

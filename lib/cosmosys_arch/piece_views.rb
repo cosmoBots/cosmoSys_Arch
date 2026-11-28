@@ -23,9 +23,9 @@ module CosmosysArch
 
     def name_for(name)
       value = name.to_s.presence || 'default'
-      raise ArgumentError, 'Invalid view name' unless CadPreviewView::NAME_FORMAT.match?(value)
+      raise ArgumentError, I18n.t(:error_cosmosys_arch_view_name) unless CadPreviewView::NAME_FORMAT.match?(value)
       name = value == 'default' ? prefix : "#{prefix}--#{value}"
-      raise ArgumentError, 'View name too long' if name.length > 64
+      raise ArgumentError, I18n.t(:error_cosmosys_arch_view_name_length) if name.length > 64
       name
     end
 
@@ -39,10 +39,10 @@ module CosmosysArch
 
     def save!(name, user:, attributes:)
       encoded = attributes.fetch('image').to_s
-      raise ArgumentError, 'Image too large' if encoded.bytesize > 7.megabytes
+      raise ArgumentError, I18n.t(:error_cosmosys_arch_image_size) if encoded.bytesize > 7.megabytes
       image = Base64.strict_decode64(encoded)
       state = attributes.fetch('state')
-      raise ArgumentError, 'Invalid camera' unless state.is_a?(Hash)
+      raise ArgumentError, I18n.t(:error_cosmosys_arch_camera) unless state.is_a?(Hash)
       raise RedmineCadPreview::Views::Conflict unless attributes['signature'] == signature
       attachment.with_lock do
         view = find(name)

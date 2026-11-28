@@ -52,7 +52,7 @@ module CosmosysArch
       values = [arch_min, arch_max, arch_default, arch_step]
       unless values.all? { |value| value.is_a?(Numeric) && value.finite? } && arch_min < arch_max &&
              arch_default.between?(arch_min, arch_max) && arch_step.positive?
-        errors.add(:base, 'Invalid degree-of-freedom limits, default or step')
+        errors.add(:base, I18n.t(:error_cosmosys_arch_dof_limits))
       end
       errors.add(:parent_issue_id, :invalid) unless cosmosys_arch_restoring_hierarchy || cosmosys_arch_parent_node
     end

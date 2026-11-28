@@ -3,7 +3,8 @@
 <% end %>
 <%= render partial: 'cosmosys_arch/cad_imports/piece_camera', locals: {readonly: local_assigns[:poris_simulation]} %>
 <div class="cosmosys-arch-viewer <%= 'arch-cad-with-controls' unless local_assigns[:presentation_only] %>">
-  <div id="arch-cad-controls" <%= 'hidden' if local_assigns[:presentation_only] %> data-ready-label="<%= l(:label_cosmosys_arch_controls_ready) %>">
+  <div id="arch-cad-controls" <%= 'hidden' if local_assigns[:presentation_only] %> data-messages="<%= %i[control_initialization control_range slider batch control_value].to_h { |key| [key, l("text_cosmosys_arch_audit_#{key}")] }.to_json %>"
+       data-ready-label="<%= l(:label_cosmosys_arch_controls_ready) %>">
     <h3><%= l(:label_cosmosys_arch_dofs) %></h3>
     <% @dofs.each do |item| %>
       <div class="arch-cad-control-row">
